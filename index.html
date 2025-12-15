@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Autoservis Dispečer </title>
+  <link rel="stylesheet" href="./css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Autoservis Dispečer</h1>
+      <p class="sub">
+       
+      </p>
+    </div>
+
+    <div class="stats">
+      <span class="pill" id="pillWorkers">WORKERS: -</span>
+      <span class="pill" id="pillLifts">LIFTS: -</span>
+      <span class="pill" id="pillDiag">DIAG: -</span>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- LEVÝ PANEL -->
+    <section class="card">
+      <div class="head">
+        <h2>Nová zakázka</h2>
+        <span class="pill" id="pillClock">--:--:--</span>
+      </div>
+      <div class="body">
+        <form id="jobForm">
+          <label>
+            Zákazník / Auto
+            <input id="inCar" placeholder="Např. Novák  Škoda Octavia" required />
+          </label>
+
+          <div class="row">
+            <label>
+              Typ práce
+              <select id="inType">
+                <option value="diagnostika">Diagnostika</option>
+                <option value="servis">Servis</option>
+                <option value="pneuservis">Pneuservis</option>
+                <option value="motor">Oprava motoru</option>
+              </select>
+            </label>
+
+            <label>
+              Priorita
+              <select id="inPriority">
+                <option value="2">Normální</option>
+                <option value="3">Vysoká</option>
+                <option value="1">Nízká</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="row">
+            <label>
+              Potřebuje zvedák?
+              <select id="inNeedsLift">
+                <option value="yes">Ano</option>
+                <option value="no">Ne</option>
+              </select>
+            </label>
+
+            <label>
+              Potřebuje diagnostiku?
+              <select id="inNeedsDiag">
+                <option value="yes">Ano</option>
+                <option value="no">Ne</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            Odhad práce (sekundy) – rozdělí se do kroků
+            <input id="inSeconds" type="number" min="2" max="60" value="18" required />
+          </label>
+
+          <div class="btns">
+            <button class="primary" type="submit">Přidat do fronty</button>
+            <button type="button" id="btnSeed">Naseedovat 8 zakázek</button>
+            <button type="button" class="danger" id="btnReset">Reset</button>
+          </div>
+
+          <p class="hint">
+            Každá zakázka se dělí na kroky. U každého jobu vpravo uvidíš chip <b>STEP:…</b>, který ukazuje aktuální etapu.
+          </p>
+        </form>
+      </div>
+    </section>
+
+    <!-- PRAVÝ PANEL -->
+    <section class="card">
+      <div class="head">
+        <h2>Provoz</h2>
+        <span class="pill" id="pillThroughput">DONE: 0</span>
+      </div>
+
+      <div class="cols">
+        <div class="col">
+          <div class="title">
+            <span>Fronta (čeká)</span><span class="count" id="cQueued">0</span>
+          </div>
+          <div class="list" id="listQueued"></div>
+        </div>
+
+        <div class="col">
+          <div class="title">
+            <span>Probíhá (běží)</span><span class="count" id="cRunning">0</span>
+          </div>
+          <div class="list" id="listRunning"></div>
+        </div>
+
+        <div class="col">
+          <div class="title">
+            <span>Hotovo</span><span class="count" id="cDone">0</span>
+          </div>
+          <div class="list" id="listDone"></div>
+        </div>
+      </div>
+
+      <div class="logwrap">
+        <div class="loghead">
+          <strong>Log</strong>
+          <span class="pill mono">SCHED: PRIORITY + AGE</span>
+        </div>
+        <div class="log" id="log"></div>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
