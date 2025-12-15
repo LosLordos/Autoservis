@@ -14,6 +14,8 @@ self.onmessage = async (ev) => {
     const elapsed = Date.now() - start;
     const pct = Math.min(100, Math.round((elapsed / totalMs) * 100));
 
+
+    //posilani progresu
     if (pct - lastTick >= 20) {
       lastTick = pct;
       self.postMessage({
@@ -22,7 +24,7 @@ self.onmessage = async (ev) => {
       });
     }
   }
-
+  //poslani ze worker dokoncil praco
   self.postMessage({
     kind: "done",
     payload: { jobId, stepName }

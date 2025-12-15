@@ -7,6 +7,7 @@ export class Coordinator {
     this.running = new Map(); 
     this.done = [];
 
+    //sdilene zdroje
     this.resources = {
       lifts: cfg.lifts,
       diag: cfg.diag,
@@ -21,6 +22,7 @@ export class Coordinator {
     this.schedulerTimer = null;
   }
 
+  // vlákno pro workers 
   start() {
     for (let i = 0; i < this.cfg.workers; i++) {
       const w = new Worker("./js/worker.js", { type: "module" });
@@ -108,6 +110,9 @@ export class Coordinator {
       level: "warn",
       msg: `Start #${job.id} [${step.name}] → mechanik ${freeWorker} | zdroje: L=${this.resources.liftsFree}/${this.resources.lifts}, D=${this.resources.diagFree}/${this.resources.diag}`
     });
+
+
+    //posilani zpravy workerovi
 
     this.workers[freeWorker].postMessage({
       kind: "start",
@@ -241,18 +246,18 @@ export class Coordinator {
   }
 
   
-
+ 
   #canAllocateStep(step) {
     if (step.needsLift && this.resources.liftsFree <= 0) return false;
     if (step.needsDiag && this.resources.diagFree <= 0) return false;
     return true;
   }
-
+ //odecita zdroje a brani konfliktum 
   #allocateStep(step) {
     if (step.needsLift) this.resources.liftsFree -= 1;
     if (step.needsDiag) this.resources.diagFree -= 1;
   }
-
+  //vraci zpatky zdroje 
   #releaseStep(step) {
     if (step.needsLift) this.resources.liftsFree += 1;
     if (step.needsDiag) this.resources.diagFree += 1;
