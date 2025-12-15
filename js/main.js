@@ -45,7 +45,7 @@ const coordinator = new Coordinator({
 
 coordinator.start();
 
-// hodiny
+
 setInterval(() => {
   el.pillClock.textContent = new Date().toLocaleTimeString("cs-CZ");
 }, 250);
@@ -85,16 +85,16 @@ el.btnSeed.addEventListener("click", () => seedJobs(8));
 function render(state) {
   el.pillThroughput.textContent = `DONE: ${state.doneCount}`;
 
-  // zdroje
+  
   el.pillLifts.textContent = `LIFTS: ${state.resources.liftsFree}/${state.resources.lifts}`;
   el.pillDiag.textContent = `DIAG: ${state.resources.diagFree}/${state.resources.diag}`;
 
-  // počty
+  
   el.cQueued.textContent = String(state.queued.length);
   el.cRunning.textContent = String(state.running.length);
   el.cDone.textContent = String(state.done.length);
 
-  // listy
+  
   renderList(el.listQueued, state.queued, "queued");
   renderList(el.listRunning, state.running, "running");
   renderList(el.listDone, state.done.slice(0, 12), "done");
